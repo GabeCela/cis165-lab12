@@ -81,10 +81,29 @@ Then, it asks the user to enter one integer target value.
 # Data	       -                       Expected result                        Test
 [8,10,125,17,50,5,13,138,87,90],      target 10	2 values below target,       10 itself is excluded.
 [8,10,125,17,50,5,13,138,87,90],      target 0	0 values below target,        All values above target.
-[8,10,125,17,50,200,13,138,87,90],    target 200	10 values below target,      All values above target.
+[8,10,125,17,50,200,13,138,87,90],    target 200	10 values below target,     All values above target.
+[8,10,125,17,50,5,13,138,87,90],      target 5	0 values below target,        All values above target.
 
+## Explaining the Code
 
+* **Why should minimum and maximum start with an actual array element?**  
+Starting largest and smallest at values[0] guarantees that the baseline comes from the actual data set.
+If you started at 0 instead, smallest would wrongly stay 0 when all array numbers are positive, and largest would wrongly
+stay 0 when all array numbers are negative.
 
+* **How do your for-loop bounds match the array sizes?**  
+C++ arrays use zero-based indexing, so valid indices run from 0 up to SIZE - 1. Using for (int i = 0; i < SIZE; i++) visits every valid element (0 through 4 when SIZE = 5, and 0 through 9 when SIZE = 10) and stops right before reaching SIZE so it never reads out of bounds.
+In array_min_max.cpp, the comparison loop starts at i = 1 because values[0] is already used as the initial baseline.
+
+* **Why does the count use < rather than <=, and when is the counter initialized?**  
+The condition uses < because the problem asks for elements *strictly* less than the target, meaning numbers equal to the target must be excluded.
+The count variable is initialized to 0 before the counting loop starts so it begins from a clean slate.
+
+* **What do your zero-match, all-match, and repeated-value tests check?**  
+* **Zero-match test** (target = 5 on {8, 10, 125, ...}): Verifies the counter stays at 0 when no element is smaller than the target,
+* including when the target equals the smallest number.
+* **All-match test** (target = 200 on {8, 10, 125, ...}): Confirms the loop checks every single element up to the end of the array and reaches the full count (10).
+* **Repeated-value test** ({8, 3, 12, 3, 6}): Checks that duplicate minimum or maximum values are handled cleanly without breaking comparisons or causing off-by-one errors.
 
 
 
