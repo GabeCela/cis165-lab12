@@ -33,3 +33,13 @@ from -50 to 50.
    - If values[i] < smallest, set smallest = values[i].
 6. Loop i from 0 to SIZE - 1 and print each values[i].
 7. Print largest and smallest.
+
+### Required test cases - (array_min_max.cpp)
+# Data	       -               Expected result              Test
+[8,3,12,3,6]	                 Smallest 3; largest 12.      Verifies smallest and largest in positive values. Virified
+[-8,-3,-12,-3,-6]	            Smallest -12; largest -3.    Verifies smallest and largest in negative values. Virified
+[5,5,5,5,5]	                  Smallest 5; largest 5.       Verifies smallest and largest in same values. Virified
+[-8,-3,0,-3,-6]               Smallest -8; largest 0.      Verifies smallest and largest in negative values plus cero. Virified
+[-50,0,50,50,-50]             Smallest -50; largest 50.    Verifies smallest and largest in repeated extrema. Virified
+
+
